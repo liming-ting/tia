@@ -1,0 +1,5 @@
+{
+  "comment": "reduxjs/redux-toolkit (unseen project, written from tia/vitest/README.md only): arguments of the project's full-suite run (node_modules/.bin/vitest run --root packages/toolkit, from the repository root; no --typecheck)",
+  "vitest_args": ["--root", "packages/toolkit"],
+  "env": {"CI": "1", "FORCE_COLOR": "0"}
+}

@@ -1,0 +1,9 @@
+[project]
+name = "toy"
+version = "0.1"
+
+[project.urls]
+Homepage = "https://example.invalid/toy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

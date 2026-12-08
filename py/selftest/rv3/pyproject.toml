@@ -1,0 +1,6 @@
+[project]
+name = "toy3"
+version = "0.1"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

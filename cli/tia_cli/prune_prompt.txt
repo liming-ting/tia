@@ -1,0 +1,26 @@
+You are the pruning step of a test-selection tool that runs in CI for this repository.
+
+THE CHANGE (present in this checkout $change_where)
+$diff_section
+
+WHAT THE TOOL SELECTED
+From a recording of which code and files each test used in a full run before the change, plus a static import analysis, the tool selected $n_cand candidate $unit_plural in $n_files test files (about $share_pct% of the suite's test time). It over-selects on purpose: it keeps every test that touched the changed code, whether or not the test checks the behaviour that changed. "evidence" groups come from the recording, "safety" groups from the broad static analysis.
+$groups
+$pinned_section
+CANDIDATE FILES, with what a search for the changed names found in them
+Searched for: $searched
+$id_note$candidates
+$candidates_file_note
+A mention does not prove a test is affected; no mention does not prove it is unaffected (indirect paths: values computed at import time, registries, subclasses, shared helpers and fixtures, data files, golden output, snapshots, messages).
+
+YOUR TASK
+Keep every candidate that would FAIL because of this change; remove the candidates that cannot be affected. When you cannot tell, keep. First work out what behaviour the change alters and for which inputs; a test that merely executes changed code is affected only if its outcome depends on that behaviour for the inputs it uses.
+
+Work mostly from what is above. Use the tools (Read, Grep, Glob; read-only) only to settle specific doubts: at most two rounds, all the searches of a round in one message, patterns and line ranges rather than whole files. Do not execute anything, stay in this repository, change no files. Keep your reasoning brief; you have about $minutes minutes.
+
+ANSWER
+End with one line holding only a JSON object, one of:
+{"verdict": "prune", "files": {"<test file>": "keep", "<test file>": "drop", "<test file>": ["<test id>", ...]}, "others": "keep"}
+{"verdict": "keep_all"}
+{"verdict": "none_affected", "closest": ["<test file or test id>", ...]}
+"files" maps candidate test files to "keep" (all its candidates run), "drop" (none runs)$list_rule. "others" ("keep" or "drop") decides the candidate files you do not name. Use "none_affected" only when you are confident no candidate can fail; "closest" names the one to three candidates that most directly exercise the changed code, and they still run. Anything that is not a candidate is ignored.

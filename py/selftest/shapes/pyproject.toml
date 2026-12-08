@@ -1,0 +1,8 @@
+[project]
+name = "shapes"
+version = "0.1"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+pythonpath = ["src"]
+addopts = "--doctest-modules"

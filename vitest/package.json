@@ -1,0 +1,22 @@
+{
+  "name": "tia-vitest",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal test-impact-analysis prototype for Vitest (per-test-file coverage + Vitest import graph safety net)",
+  "bin": {
+    "tia-vitest": "bin/tia-vitest.mjs"
+  },
+  "scripts": {
+    "selftest": "node test/run-selftest.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@jridgewell/trace-mapping": "0.3.31",
+    "esbuild": "0.25.12",
+    "picomatch": "4.0.3",
+    "typescript": "6.0.3"
+  }
+}

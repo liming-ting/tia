@@ -1,0 +1,6 @@
+[project]
+name = "plug"
+version = "0.1"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

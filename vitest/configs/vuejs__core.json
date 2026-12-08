@@ -1,0 +1,5 @@
+{
+  "comment": "vuejs/core: unit projects only (e2e projects need a browser)",
+  "vitest_args": ["--project", "unit*"],
+  "env": {"CI": "1", "FORCE_COLOR": "0"}
+}

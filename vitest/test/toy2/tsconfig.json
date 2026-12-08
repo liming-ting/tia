@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "useDefineForClassFields": true,
+    "jsx": "react",
+    "jsxFactory": "h"
+  },
+  "include": ["iso", "shared", "vm", "dom", "setup"]
+}

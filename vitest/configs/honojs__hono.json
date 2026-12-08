@@ -1,0 +1,5 @@
+{
+  "comment": "honojs/hono: the project's suite minus build/** (tests of the built dist/); positional filters as in the project's own full-suite command",
+  "vitest_args": ["src/", "runtime-tests/fastly/index.test.ts", "runtime-tests/node/index.test.ts", "runtime-tests/workerd/index.test.ts"],
+  "env": {"CI": "1", "FORCE_COLOR": "0"}
+}

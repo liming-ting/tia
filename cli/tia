@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""tia: test impact analysis for pytest and Vitest projects (see tia/README.md). No installation needed."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+
+from tia_cli.main import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
